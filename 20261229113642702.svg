@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect x="0" y="0" width="760" height="470" fill="#ffffff"/>
+  <text x="380" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a2e">因果 Attention：每个 q 只能看「自己及之前」的 k、v</text>
+  <text x="380" y="56" text-anchor="middle" font-size="13" fill="#6b7280">下三角 = 可见（打分）；上三角 = 未来，被 mask 成 0</text>
+
+  <!-- matrix -->
+  <g font-size="13">
+    <!-- column headers (keys) -->
+    <text x="150" y="96" text-anchor="middle" font-size="12" fill="#0e7490" font-weight="700">k₁</text>
+    <text x="210" y="96" text-anchor="middle" font-size="12" fill="#0e7490" font-weight="700">k₂</text>
+    <text x="270" y="96" text-anchor="middle" font-size="12" fill="#0e7490" font-weight="700">k₃</text>
+    <text x="330" y="96" text-anchor="middle" font-size="12" fill="#0e7490" font-weight="700">k₄</text>
+    <text x="240" y="76" text-anchor="middle" font-size="12" fill="#6b7280">keys（历史一排，i = 1..t）→</text>
+
+    <!-- rows (queries) -->
+    <!-- row q1 -->
+    <text x="112" y="128" text-anchor="end" font-size="12" fill="#b45309" font-weight="700">q₁</text>
+    <rect x="120" y="112" width="60" height="34" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="150" y="134" text-anchor="middle">.67</text>
+    <rect x="180" y="112" width="60" height="34" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="210" y="134" text-anchor="middle" fill="#cbd5e1">×</text>
+    <rect x="240" y="112" width="60" height="34" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="270" y="134" text-anchor="middle" fill="#cbd5e1">×</text>
+    <rect x="300" y="112" width="60" height="34" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="330" y="134" text-anchor="middle" fill="#cbd5e1">×</text>
+
+    <!-- row q2 -->
+    <text x="112" y="162" text-anchor="end" font-size="12" fill="#b45309" font-weight="700">q₂</text>
+    <rect x="120" y="146" width="60" height="34" fill="#bfdbfe" stroke="#93c5fd"/>
+    <text x="150" y="168" text-anchor="middle">.4</text>
+    <rect x="180" y="146" width="60" height="34" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="210" y="168" text-anchor="middle">.6</text>
+    <rect x="240" y="146" width="60" height="34" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="270" y="168" text-anchor="middle" fill="#cbd5e1">×</text>
+    <rect x="300" y="146" width="60" height="34" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="330" y="168" text-anchor="middle" fill="#cbd5e1">×</text>
+
+    <!-- row q3 -->
+    <text x="112" y="196" text-anchor="end" font-size="12" fill="#b45309" font-weight="700">q₃</text>
+    <rect x="120" y="180" width="60" height="34" fill="#bfdbfe" stroke="#93c5fd"/>
+    <text x="150" y="202" text-anchor="middle">.2</text>
+    <rect x="180" y="180" width="60" height="34" fill="#bfdbfe" stroke="#93c5fd"/>
+    <text x="210" y="202" text-anchor="middle">.3</text>
+    <rect x="240" y="180" width="60" height="34" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="270" y="202" text-anchor="middle">.5</text>
+    <rect x="300" y="180" width="60" height="34" fill="#f1f5f9" stroke="#e2e8f0"/>
+    <text x="330" y="202" text-anchor="middle" fill="#cbd5e1">×</text>
+
+    <!-- row q4 -->
+    <text x="112" y="230" text-anchor="end" font-size="12" fill="#b45309" font-weight="700">q₄</text>
+    <rect x="120" y="214" width="60" height="34" fill="#bfdbfe" stroke="#93c5fd"/>
+    <text x="150" y="236" text-anchor="middle">.1</text>
+    <rect x="180" y="214" width="60" height="34" fill="#bfdbfe" stroke="#93c5fd"/>
+    <text x="210" y="236" text-anchor="middle">.2</text>
+    <rect x="240" y="214" width="60" height="34" fill="#bfdbfe" stroke="#93c5fd"/>
+    <text x="270" y="236" text-anchor="middle">.3</text>
+    <rect x="300" y="214" width="60" height="34" fill="#93c5fd" stroke="#3b82f6"/>
+    <text x="330" y="236" text-anchor="middle">.4</text>
+  </g>
+
+  <text x="70" y="180" text-anchor="middle" font-size="12" fill="#6b7280" transform="rotate(-90 70 180)">queries（当前一个）↓</text>
+
+  <!-- annotations -->
+  <line x1="380" y1="129" x2="430" y2="129" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#a2)"/>
+  <text x="436" y="126" font-size="12" fill="#b45309">q₁ 只能看 k₁（第一个词没有历史）</text>
+  <text x="436" y="142" font-size="11" fill="#9ca3af">每行权重加起来 = 1（softmax 归一）</text>
+
+  <line x1="380" y1="231" x2="430" y2="231" stroke="#3b82f6" stroke-width="1.5" marker-end="url(#a2)"/>
+  <text x="436" y="228" font-size="12" fill="#1d4ed8">q₄ 能看 k₁..k₄（可见历史最多）</text>
+  <text x="436" y="244" font-size="11" fill="#9ca3af">位置越靠后 → 可见越多 → 要缓存的 k,v 越多</text>
+
+  <defs>
+    <marker id="a2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- bottom: output formula -->
+  <rect x="120" y="278" width="520" height="70" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">以 q₃ 为例，输出 = 用第 3 行权重加权对应的 v</text>
+  <text x="380" y="332" text-anchor="middle" font-size="15" fill="#111">o₃ = 0.2·v₁ + 0.3·v₂ + 0.5·v₃   （v₄ 看不到，不参与）</text>
+
+  <!-- roles -->
+  <text x="380" y="384" text-anchor="middle" font-size="13" font-weight="700" fill="#1a1a2e">三者角色</text>
+  <text x="380" y="408" text-anchor="middle" font-size="12" fill="#b45309">q = 当前位置在问「我要找什么」（只有一个）</text>
+  <text x="380" y="428" text-anchor="middle" font-size="12" fill="#0e7490">k = 历史每个位置的「索引」，q 拿去逐个比对打分</text>
+  <text x="380" y="448" text-anchor="middle" font-size="12" fill="#15803d">v = 历史每个位置「真正取用的内容」，按权重加权</text>
+</svg>
