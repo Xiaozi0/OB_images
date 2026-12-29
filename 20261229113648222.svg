@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+  <text x="360" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a2e">Scaled Dot-Product Attention：打分 → softmax → 加权平均</text>
+  <text x="360" y="58" text-anchor="middle" font-size="13" fill="#6b7280">例：t=3，点积分数 = [2, 1, 0]</text>
+
+  <!-- Step 1: scores -->
+  <text x="40" y="100" font-size="14" font-weight="700" fill="#0e7490">① 打分：q·k 点积（越匹配越大）</text>
+  <g font-size="15" fill="#111">
+    <rect x="60"  y="112" width="70" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="95"  y="138" text-anchor="middle">2</text>
+    <rect x="150" y="112" width="70" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="185" y="138" text-anchor="middle">1</text>
+    <rect x="240" y="112" width="70" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="275" y="138" text-anchor="middle">0</text>
+  </g>
+
+  <!-- Step 2: exp -->
+  <text x="40" y="196" font-size="14" font-weight="700" fill="#b45309">② softmax 第一步：exp 把分数变正</text>
+  <g font-size="14" fill="#111">
+    <rect x="60"  y="208" width="70" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="95"  y="234" text-anchor="middle">7.39</text>
+    <rect x="150" y="208" width="70" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="185" y="234" text-anchor="middle">2.72</text>
+    <rect x="240" y="208" width="70" height="40" rx="6" fill="#fef3c7" stroke="#d97706"/>
+    <text x="275" y="234" text-anchor="middle">1.00</text>
+  </g>
+  <text x="340" y="234" font-size="13" fill="#6b7280">总和 = 11.11</text>
+
+  <!-- Step 3: normalize -->
+  <text x="40" y="292" font-size="14" font-weight="700" fill="#15803d">③ softmax 第二步：除以总和 → 权重（占比，加起来=1）</text>
+  <g font-size="14" fill="#111">
+    <rect x="60"  y="304" width="70" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="95"  y="330" text-anchor="middle">0.67</text>
+    <rect x="150" y="304" width="70" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="185" y="330" text-anchor="middle">0.24</text>
+    <rect x="240" y="304" width="70" height="40" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="275" y="330" text-anchor="middle">0.09</text>
+  </g>
+
+  <!-- arrows down -->
+  <g stroke="#9ca3af" stroke-width="1.5" marker-end="url(#ar)">
+    <line x1="185" y1="156" x2="185" y2="204"/>
+    <line x1="185" y1="252" x2="185" y2="300"/>
+  </g>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- Step 4: output -->
+  <rect x="400" y="110" width="290" height="240" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="545" y="140" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">④ 加权平均 value</text>
+  <text x="545" y="180" text-anchor="middle" font-size="16" fill="#111">o = 0.67·v₁</text>
+  <text x="545" y="212" text-anchor="middle" font-size="16" fill="#111">+ 0.24·v₂</text>
+  <text x="545" y="244" text-anchor="middle" font-size="16" fill="#111">+ 0.09·v₃</text>
+  <line x1="430" y1="266" x2="660" y2="266" stroke="#d8b4fe" stroke-width="1"/>
+  <text x="545" y="296" text-anchor="middle" font-size="13" fill="#6d28d9">v₁ 匹配最高 → 输出主要是 v₁</text>
+  <text x="545" y="318" text-anchor="middle" font-size="13" fill="#6d28d9">掺一点 v₂、v₃</text>
+  <text x="545" y="338" text-anchor="middle" font-size="12" fill="#9ca3af">这就是「注意力」：按匹配度分配</text>
+
+  <text x="360" y="392" text-anchor="middle" font-size="13" fill="#6b7280">要出结果必须握着全部 k、v（分母遍历所有 k）→ 存全部历史 → O(N) 会爆</text>
+</svg>
