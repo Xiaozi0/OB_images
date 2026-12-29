@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'SimHei', sans-serif; }
+    .ttl { font-size: 15px; font-weight: 600; fill: #111827; }
+    .sub { font-size: 11.5px; fill: #6b7280; }
+    .ax  { font-size: 11px; fill: #9ca3af; }
+    .adv { font-size: 11.5px; font-weight: 600; }
+    .lbl { font-size: 11px; fill: #6b7280; }
+  </style>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="6" refY="3" orient="auto">
+      <polygon points="0 0, 7 3, 0 6" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="900" height="620" fill="#ffffff"/>
+
+  <text x="30" y="36" font-size="21" font-weight="700" fill="#111827">baseline 从哪来：同一组 rollout 的四种减法</text>
+  <text x="30" y="60" class="sub">同一个 prompt 采 G=4 个回答，终局 reward r = [1, 1, 0, 0]（两对两错）。四种算法拿到的是同样的 r，差别只在减掉什么。</text>
+  <text x="30" y="78" class="sub">蓝柱 = reward，橙虚线 = 该样本用的 baseline，柱下数字 = 最终 advantage。</text>
+
+  <!-- ============ Panel 1: GRPO ============ -->
+  <g transform="translate(30,96)">
+    <rect width="410" height="240" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="16" y="26" class="ttl">GRPO · 组内均值</text>
+    <text x="16" y="44" class="sub">b = r̄ = 0.5，全组共用一条线；再除 σ=0.5</text>
+    <line x1="44" y1="72" x2="44" y2="192" stroke="#d1d5db"/>
+    <line x1="44" y1="192" x2="300" y2="192" stroke="#d1d5db"/>
+    <text x="36" y="76" class="ax" text-anchor="end">1</text>
+    <text x="36" y="196" class="ax" text-anchor="end">0</text>
+    <rect x="58"  y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="116" y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="174" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <rect x="232" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <line x1="48" y1="132" x2="296" y2="132" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="302" y="136" class="lbl" fill="#f59e0b">r̄ = 0.5</text>
+    <text x="76"  y="212" class="adv" fill="#2563eb" text-anchor="middle">+1</text>
+    <text x="134" y="212" class="adv" fill="#2563eb" text-anchor="middle">+1</text>
+    <text x="192" y="212" class="adv" fill="#dc2626" text-anchor="middle">−1</text>
+    <text x="250" y="212" class="adv" fill="#dc2626" text-anchor="middle">−1</text>
+    <text x="16" y="232" class="sub">代价：σ 当分母 → 简单题（σ小）被放大，难题被压缩</text>
+  </g>
+
+  <!-- ============ Panel 2: RLOO ============ -->
+  <g transform="translate(460,96)">
+    <rect width="410" height="240" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="16" y="26" class="ttl">RLOO · 留一法均值</text>
+    <text x="16" y="44" class="sub">b_i = 其余 G−1 个的均值，每个样本一条自己的线</text>
+    <line x1="44" y1="72" x2="44" y2="192" stroke="#d1d5db"/>
+    <line x1="44" y1="192" x2="300" y2="192" stroke="#d1d5db"/>
+    <text x="36" y="76" class="ax" text-anchor="end">1</text>
+    <text x="36" y="196" class="ax" text-anchor="end">0</text>
+    <rect x="58"  y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="116" y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="174" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <rect x="232" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <line x1="54"  y1="152" x2="98"  y2="152" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="112" y1="152" x2="156" y2="152" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="170" y1="112" x2="214" y2="112" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="228" y1="112" x2="272" y2="112" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="302" y="116" class="lbl" fill="#f59e0b">0.67</text>
+    <text x="302" y="156" class="lbl" fill="#f59e0b">0.33</text>
+    <text x="76"  y="212" class="adv" fill="#2563eb" text-anchor="middle">+0.67</text>
+    <text x="134" y="212" class="adv" fill="#2563eb" text-anchor="middle">+0.67</text>
+    <text x="192" y="212" class="adv" fill="#dc2626" text-anchor="middle">−0.67</text>
+    <text x="250" y="212" class="adv" fill="#dc2626" text-anchor="middle">−0.67</text>
+    <text x="16" y="232" class="sub">自己不参与自己的 baseline → 无偏；不除 σ，无难度偏置</text>
+  </g>
+
+  <!-- ============ Panel 3: ReMax ============ -->
+  <g transform="translate(30,350)">
+    <rect width="410" height="240" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="16" y="26" class="ttl">ReMax · 贪婪解码</text>
+    <text x="16" y="44" class="sub">b = r(greedy)，额外跑一次 argmax 解码拿这条线</text>
+    <line x1="44" y1="72" x2="44" y2="192" stroke="#d1d5db"/>
+    <line x1="44" y1="192" x2="300" y2="192" stroke="#d1d5db"/>
+    <text x="36" y="76" class="ax" text-anchor="end">1</text>
+    <text x="36" y="196" class="ax" text-anchor="end">0</text>
+    <rect x="58"  y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="116" y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="174" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <rect x="232" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <rect x="290" y="72" width="30" height="120" fill="#9ca3af" opacity="0.5"/>
+    <text x="305" y="206" class="ax" text-anchor="middle">greedy</text>
+    <line x1="48" y1="72" x2="326" y2="72" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="332" y="76" class="lbl" fill="#f59e0b">1.0</text>
+    <text x="76"  y="212" class="adv" fill="#6b7280" text-anchor="middle">0</text>
+    <text x="134" y="212" class="adv" fill="#6b7280" text-anchor="middle">0</text>
+    <text x="192" y="212" class="adv" fill="#dc2626" text-anchor="middle">−1</text>
+    <text x="250" y="212" class="adv" fill="#dc2626" text-anchor="middle">−1</text>
+    <text x="16" y="232" class="sub">代价：多一次解码；greedy 强时正样本梯度被抹平为 0</text>
+  </g>
+
+  <!-- ============ Panel 4: PPO ============ -->
+  <g transform="translate(460,350)">
+    <rect width="410" height="240" rx="6" fill="#ffffff" stroke="#e5e7eb"/>
+    <text x="16" y="26" class="ttl">PPO · 学出来的 V(s_t)</text>
+    <text x="16" y="44" class="sub">critic 网络逐 token 给 baseline，不需要同组对比</text>
+    <line x1="44" y1="72" x2="44" y2="192" stroke="#d1d5db"/>
+    <line x1="44" y1="192" x2="300" y2="192" stroke="#d1d5db"/>
+    <text x="36" y="76" class="ax" text-anchor="end">1</text>
+    <text x="36" y="196" class="ax" text-anchor="end">0</text>
+    <rect x="58"  y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="116" y="72" width="36" height="120" fill="#3b82f6" opacity="0.85"/>
+    <rect x="174" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <rect x="232" y="189" width="36" height="3" fill="#3b82f6" opacity="0.85"/>
+    <path d="M 48,160 C 100,150 140,128 190,120 C 240,112 270,104 296,98"
+          fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="302" y="102" class="lbl" fill="#f59e0b">V(s_t)</text>
+    <rect x="300" y="140" width="92" height="38" rx="5" fill="#f9fafb" stroke="#9ca3af"/>
+    <text x="346" y="164" class="ax" text-anchor="middle" fill="#374151">critic 网络</text>
+    <path d="M 346,140 L 320,110" fill="none" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ar)"/>
+    <text x="76"  y="212" class="adv" fill="#2563eb" text-anchor="middle">逐 token</text>
+    <text x="192" y="212" class="adv" fill="#dc2626" text-anchor="middle">逐 token</text>
+    <text x="16" y="232" class="sub">优势：token 级信号。代价：多一个同尺寸网络 + 它自己要先训准</text>
+  </g>
+</svg>
