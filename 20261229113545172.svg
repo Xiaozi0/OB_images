@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect x="0" y="0" width="880" height="520" fill="#ffffff"/>
+  <text x="440" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a2e">五种序列建模机制横向对比</text>
+  <text x="440" y="54" text-anchor="middle" font-size="13" fill="#6b7280">一条主线：softmax 存全部历史（会爆）→ 压成固定状态 S（省内存但干扰）→ 逐步修补干扰</text>
+
+  <!-- column headers -->
+  <g font-size="13" font-weight="700" fill="#fff">
+    <rect x="20"  y="72" width="150" height="40" rx="6" fill="#475569"/>
+    <text x="95"  y="97" text-anchor="middle">维度</text>
+    <rect x="174" y="72" width="138" height="40" rx="6" fill="#dc2626"/>
+    <text x="243" y="97" text-anchor="middle">Softmax Attn</text>
+    <rect x="316" y="72" width="138" height="40" rx="6" fill="#ea580c"/>
+    <text x="385" y="97" text-anchor="middle">Linear Attn</text>
+    <rect x="458" y="72" width="138" height="40" rx="6" fill="#ca8a04"/>
+    <text x="527" y="97" text-anchor="middle">DeltaNet</text>
+    <rect x="600" y="72" width="138" height="40" rx="6" fill="#16a34a"/>
+    <text x="669" y="97" text-anchor="middle">Gated Delta</text>
+    <rect x="742" y="72" width="118" height="40" rx="6" fill="#7c3aed"/>
+    <text x="801" y="97" text-anchor="middle">Mamba (SSM)</text>
+  </g>
+
+  <!-- rows -->
+  <g font-size="12" fill="#111">
+    <!-- row labels bg -->
+    <g fill="#f1f5f9">
+      <rect x="20" y="116" width="150" height="66" rx="4"/>
+      <rect x="20" y="186" width="150" height="66" rx="4"/>
+      <rect x="20" y="256" width="150" height="66" rx="4"/>
+      <rect x="20" y="326" width="150" height="80" rx="4"/>
+      <rect x="20" y="410" width="150" height="80" rx="4"/>
+    </g>
+    <g font-weight="700" fill="#334155">
+      <text x="30" y="154">复杂度 / 内存</text>
+      <text x="30" y="224">状态大小</text>
+      <text x="30" y="294">记忆写入方式</text>
+      <text x="30" y="362">核心长处</text>
+      <text x="30" y="450">核心短板</text>
+    </g>
+
+    <!-- 复杂度 -->
+    <text x="243" y="146" text-anchor="middle">O(N²) 算</text>
+    <text x="243" y="164" text-anchor="middle" fill="#dc2626">KV 随 N 膨胀</text>
+    <text x="385" y="146" text-anchor="middle">O(N) 算</text>
+    <text x="385" y="164" text-anchor="middle" fill="#16a34a">内存恒定</text>
+    <text x="527" y="146" text-anchor="middle">O(N d²)</text>
+    <text x="527" y="164" text-anchor="middle" fill="#16a34a">内存恒定</text>
+    <text x="669" y="146" text-anchor="middle">O(N d²)</text>
+    <text x="669" y="164" text-anchor="middle" fill="#16a34a">内存恒定</text>
+    <text x="801" y="146" text-anchor="middle">O(N)</text>
+    <text x="801" y="164" text-anchor="middle" fill="#16a34a">内存恒定</text>
+
+    <!-- 状态大小 -->
+    <text x="243" y="224" text-anchor="middle">全部 kᵢ,vᵢ</text>
+    <text x="385" y="224" text-anchor="middle">S: d×d</text>
+    <text x="527" y="224" text-anchor="middle">S: d×d</text>
+    <text x="669" y="224" text-anchor="middle">S: d×d</text>
+    <text x="801" y="224" text-anchor="middle">h: d (对角)</text>
+
+    <!-- 写入方式 -->
+    <text x="243" y="288" text-anchor="middle">不压缩</text>
+    <text x="243" y="304" text-anchor="middle" font-size="11">存明细</text>
+    <text x="385" y="288" text-anchor="middle">S += kᵀv</text>
+    <text x="385" y="304" text-anchor="middle" font-size="11" fill="#dc2626">无脑累加</text>
+    <text x="527" y="284" text-anchor="middle">先擦后写</text>
+    <text x="527" y="300" text-anchor="middle" font-size="11">S(I−βkᵀk)+βkᵀv</text>
+    <text x="669" y="284" text-anchor="middle">衰减+先擦后写</text>
+    <text x="669" y="300" text-anchor="middle" font-size="11">gₜ·S + Δ</text>
+    <text x="801" y="288" text-anchor="middle">选择性 SSM</text>
+    <text x="801" y="304" text-anchor="middle" font-size="11">无 QKV</text>
+
+    <!-- 长处 -->
+    <text x="243" y="360" text-anchor="middle" font-size="11">精确长程检索</text>
+    <text x="243" y="378" text-anchor="middle" font-size="11">无损</text>
+    <text x="385" y="360" text-anchor="middle" font-size="11">极省内存</text>
+    <text x="385" y="378" text-anchor="middle" font-size="11">解码 O(1)</text>
+    <text x="527" y="356" text-anchor="middle" font-size="11">定向修正</text>
+    <text x="527" y="374" text-anchor="middle" font-size="11">同 key 可覆盖</text>
+    <text x="527" y="392" text-anchor="middle" font-size="11" fill="#16a34a">缓解干涉</text>
+    <text x="669" y="356" text-anchor="middle" font-size="11">加全局遗忘</text>
+    <text x="669" y="374" text-anchor="middle" font-size="11">解决饱和</text>
+    <text x="669" y="392" text-anchor="middle" font-size="11" fill="#16a34a">工业落地版</text>
+    <text x="801" y="360" text-anchor="middle" font-size="11">硬件高效</text>
+    <text x="801" y="378" text-anchor="middle" font-size="11">长序列强</text>
+
+    <!-- 短板 -->
+    <text x="243" y="444" text-anchor="middle" font-size="11" fill="#dc2626">内存/带宽爆</text>
+    <text x="243" y="462" text-anchor="middle" font-size="11" fill="#dc2626">序列长成瓶颈</text>
+    <text x="385" y="444" text-anchor="middle" font-size="11" fill="#dc2626">记忆干涉</text>
+    <text x="385" y="462" text-anchor="middle" font-size="11" fill="#dc2626">串扰严重</text>
+    <text x="527" y="444" text-anchor="middle" font-size="11" fill="#dc2626">无全局遗忘</text>
+    <text x="527" y="462" text-anchor="middle" font-size="11" fill="#dc2626">状态会饱和</text>
+    <text x="669" y="444" text-anchor="middle" font-size="11">标量门较粗</text>
+    <text x="669" y="462" text-anchor="middle" font-size="11">(KDA 逐通道)</text>
+    <text x="801" y="444" text-anchor="middle" font-size="11">非 QKV 范式</text>
+    <text x="801" y="462" text-anchor="middle" font-size="11">检索不如 attn</text>
+  </g>
+
+  <!--演进箭头 -->
+  <g>
+    <line x1="312" y1="500" x2="360" y2="500" stroke="#94a3b8" stroke-width="2" marker-end="url(#ac)"/>
+    <line x1="454" y1="500" x2="502" y2="500" stroke="#94a3b8" stroke-width="2" marker-end="url(#ac)"/>
+    <line x1="596" y1="500" x2="644" y2="500" stroke="#94a3b8" stroke-width="2" marker-end="url(#ac)"/>
+  </g>
+  <text x="243" y="504" text-anchor="middle" font-size="11" fill="#94a3b8">压成固定状态</text>
+  <text x="440" y="490" text-anchor="middle" font-size="11" fill="#94a3b8">补干扰</text>
+  <text x="582" y="490" text-anchor="middle" font-size="11" fill="#94a3b8">补遗忘</text>
+
+  <defs>
+    <marker id="ac" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/></marker>
+  </defs>
+</svg>
