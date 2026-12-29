@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1120" width="960" height="1120">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', 'SimHei', sans-serif; }
+  </style>
+  <defs>
+    <marker id="arw" markerWidth="10" markerHeight="8" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3b82f6"/></marker>
+    <marker id="arwg" markerWidth="10" markerHeight="8" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9ca3af"/></marker>
+  </defs>
+  <rect width="960" height="1120" fill="#ffffff"/>
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#111827">并行策略选择顺序 · Ultra-Scale Playbook 逻辑</text>
+  <text x="40" y="70" font-size="13" fill="#6b7280">核心问题始终是三件事的取舍：显存放得下 → 计算不浪费 → 通信不拖后腿。从内到外逐层加并行。</text>
+  <rect x="120.0" y="96" width="360" height="52" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="2" data-graph-role="container"/>
+  <rect x="120.0" y="96" width="6" height="52" rx="3" fill="#6b7280"/>
+  <text x="300" y="122" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">目标：训练一个模型</text>
+  <text x="300" y="142" font-size="11.5" fill="#6b7280" text-anchor="middle">先固定全局 batch (gbs = mbs × 梯度累积 × DP)</text>
+  <line x1="300" y1="148" x2="300" y2="176" stroke="#3b82f6" stroke-width="2" marker-end="url(#arw)"/>
+  <rect x="120.0" y="178" width="360" height="66" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2" data-graph-role="container"/>
+  <rect x="120.0" y="178" width="6" height="66" rx="3" fill="#f59e0b"/>
+  <text x="300" y="204" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">① 让「一个训练步」放进单卡显存</text>
+  <text x="300" y="224" font-size="11.5" fill="#6b7280" text-anchor="middle">激活重计算(recompute) + 梯度累积(grad accum)——不加卡也能先塞下</text>
+  <text x="468.0" y="196" font-size="10" fill="#f59e0b" text-anchor="end" font-weight="700">省显存</text>
+  <line x1="300" y1="244" x2="300" y2="272" stroke="#3b82f6" stroke-width="2" marker-end="url(#arw)"/>
+  <polygon points="300,274 480.0,316.0 300,358 120.0,316.0" fill="#fff7ed" stroke="#3b82f6" stroke-width="2" data-graph-role="container"/>
+  <text x="300" y="321.0" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">单卡放得下吗？</text>
+  <rect x="630" y="274" width="300" height="56" rx="8" fill="#f9fafb" stroke="#10b981" stroke-width="1.8" data-graph-role="container"/>
+  <text x="646" y="298" font-size="14" font-weight="700" fill="#111827">纯 DP 拉吞吐</text>
+  <text x="646" y="318" font-size="11" fill="#6b7280">各卡整份模型；AllReduce 同步梯度；DP ≤ 512</text>
+  <line x1="480.0" y1="316.0" x2="628" y2="316.0" stroke="#10b981" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="496.0" y="310.0" font-size="11" fill="#10b981" font-weight="700">放得下</text>
+  <line x1="300" y1="358" x2="300" y2="386" stroke="#3b82f6" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="310" y="377.0" font-size="11" fill="#6b7280">放不下</text>
+  <rect x="120.0" y="388" width="360" height="66" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2" data-graph-role="container"/>
+  <rect x="120.0" y="388" width="6" height="66" rx="3" fill="#3b82f6"/>
+  <text x="300" y="414" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">② 节点内 TP + SP</text>
+  <text x="300" y="434" font-size="11.5" fill="#6b7280" text-anchor="middle">TP 切权重(受注意力头数限制, TP ≤ 8, 压在 NVLink 内); SP 切 LayerNorm/Dropout 处激活</text>
+  <text x="468.0" y="406" font-size="10" fill="#3b82f6" text-anchor="end" font-weight="700">省参数+激活</text>
+  <line x1="300" y1="454" x2="300" y2="482" stroke="#3b82f6" stroke-width="2" marker-end="url(#arw)"/>
+  <polygon points="300,484 480.0,524.0 300,564 120.0,524.0" fill="#fff7ed" stroke="#8b5cf6" stroke-width="2" data-graph-role="container"/>
+  <text x="300" y="529.0" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">序列特别长吗？</text>
+  <rect x="630" y="484" width="300" height="56" rx="8" fill="#f9fafb" stroke="#8b5cf6" stroke-width="1.8" data-graph-role="container"/>
+  <text x="646" y="508" font-size="14" font-weight="700" fill="#111827">CP 上下文并行</text>
+  <text x="646" y="528" font-size="11" fill="#6b7280">沿序列维切; Ring Attention 环形传 K/V</text>
+  <line x1="480.0" y1="524.0" x2="628" y2="524.0" stroke="#10b981" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="496.0" y="518.0" font-size="11" fill="#10b981" font-weight="700">是</text>
+  <line x1="300" y1="564" x2="300" y2="592" stroke="#3b82f6" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="310" y="583.0" font-size="11" fill="#6b7280">否/已处理</text>
+  <polygon points="300,594 480.0,640.0 300,686 120.0,640.0" fill="#fff7ed" stroke="#ef4444" stroke-width="2" data-graph-role="container"/>
+  <text x="300" y="645.0" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">还放不下 / 要跨节点扩？</text>
+  <rect x="630" y="588" width="300" height="104" rx="8" fill="#f9fafb" stroke="#ef4444" stroke-width="1.8" data-graph-role="container"/>
+  <text x="646" y="610" font-size="13" font-weight="700" fill="#111827">二选一（都能跨节点省显存）</text>
+  <text x="646" y="634" font-size="11.5" fill="#111827"><tspan font-weight="700" fill="#3b82f6">PP</tspan> 按层切：通信小(只传边界激活)</text>
+  <text x="646" y="650" font-size="11" fill="#6b7280">但有流水线气泡 (p-1)/m</text>
+  <text x="646" y="672" font-size="11.5" fill="#111827"><tspan font-weight="700" fill="#10b981">ZeRO-3</tspan> 切参数：无气泡</text>
+  <text x="646" y="688" font-size="11" fill="#6b7280">但通信更重 (~3K/步)</text>
+  <line x1="480.0" y1="640.0" x2="628" y2="640.0" stroke="#ef4444" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="496.0" y="634.0" font-size="11" fill="#ef4444" font-weight="700">是</text>
+  <line x1="300" y1="686" x2="300" y2="714" stroke="#3b82f6" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="310" y="705.0" font-size="11" fill="#6b7280">否</text>
+  <polygon points="300,716 480.0,756.0 300,796 120.0,756.0" fill="#fff7ed" stroke="#f59e0b" stroke-width="2" data-graph-role="container"/>
+  <text x="300" y="761.0" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">是 MoE 模型吗？</text>
+  <rect x="630" y="716" width="300" height="56" rx="8" fill="#f9fafb" stroke="#f59e0b" stroke-width="1.8" data-graph-role="container"/>
+  <text x="646" y="740" font-size="14" font-weight="700" fill="#111827">EP 专家并行</text>
+  <text x="646" y="760" font-size="11" fill="#6b7280">把 token 路由到对应专家卡; All-to-All</text>
+  <line x1="480.0" y1="756.0" x2="628" y2="756.0" stroke="#10b981" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="496.0" y="750.0" font-size="11" fill="#10b981" font-weight="700">是</text>
+  <line x1="300" y1="796" x2="300" y2="824" stroke="#3b82f6" stroke-width="2" marker-end="url(#arw)"/>
+  <text x="310" y="815.0" font-size="11" fill="#6b7280">否</text>
+  <rect x="120.0" y="826" width="360" height="60" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2" data-graph-role="container"/>
+  <rect x="120.0" y="826" width="6" height="60" rx="3" fill="#10b981"/>
+  <text x="300" y="852" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">③ 最外层再叠 DP 扩到上千卡</text>
+  <text x="300" y="872" font-size="11.5" fill="#6b7280" text-anchor="middle">把以上「单副本配置」当成一个整体, 用 DP 复制多份并行</text>
+  <text x="468.0" y="844" font-size="10" fill="#10b981" text-anchor="end" font-weight="700">拉规模</text>
+  <line x1="40" y1="906" x2="920" y2="906" stroke="#f0f0f0" stroke-width="1"/>
+  <rect x="40" y="914" width="14" height="14" rx="3" fill="#f59e0b"/>
+  <text x="60" y="926" font-size="12" fill="#374151">省显存起步</text>
+  <rect x="135" y="914" width="14" height="14" rx="3" fill="#3b82f6"/>
+  <text x="155" y="926" font-size="12" fill="#374151">切模型(TP/SP/PP)</text>
+  <rect x="334" y="914" width="14" height="14" rx="3" fill="#8b5cf6"/>
+  <text x="354" y="926" font-size="12" fill="#374151">切序列(CP)</text>
+  <rect x="455" y="914" width="14" height="14" rx="3" fill="#10b981"/>
+  <text x="475" y="926" font-size="12" fill="#374151">数据/参数分片(DP/ZeRO)</text>
+  <rect x="693" y="914" width="14" height="14" rx="3" fill="#ef4444"/>
+  <text x="713" y="926" font-size="12" fill="#374151">跨节点决策</text>
+</svg>
