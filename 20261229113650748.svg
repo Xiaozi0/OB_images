@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect x="0" y="0" width="720" height="440" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#1a1a2e">结合律小把戏：把「历史」折成一个固定矩阵 S</text>
+
+  <!-- formula transform -->
+  <rect x="40" y="52" width="640" height="86" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="360" y="86" text-anchor="middle" font-size="16" fill="#111">Σᵢ (qₜᵀ kᵢ) vᵢ</text>
+  <text x="360" y="104" text-anchor="middle" font-size="13" fill="#dc2626">qₜᵀkᵢ 是标量，可以挪括号（结合律）↓</text>
+  <text x="360" y="128" text-anchor="middle" font-size="16" fill="#111">qₜᵀ ( Σᵢ kᵢ vᵢᵀ )  =  qₜᵀ · S</text>
+  <text x="612" y="128" font-size="12" fill="#7c3aed">← S 与 t 无关</text>
+
+  <!-- left: softmax = ledger -->
+  <rect x="40" y="162" width="300" height="238" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="190" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#b91c1c">Softmax = 记流水账</text>
+  <g font-size="12" fill="#111">
+    <rect x="70" y="204" width="240" height="24" rx="4" fill="#fff" stroke="#fca5a5"/>
+    <text x="80" y="221">token 1:  k₁ , v₁</text>
+    <rect x="70" y="232" width="240" height="24" rx="4" fill="#fff" stroke="#fca5a5"/>
+    <text x="80" y="249">token 2:  k₂ , v₂</text>
+    <rect x="70" y="260" width="240" height="24" rx="4" fill="#fff" stroke="#fca5a5"/>
+    <text x="80" y="277">token 3:  k₃ , v₃</text>
+    <rect x="70" y="288" width="240" height="24" rx="4" fill="#fff" stroke="#fca5a5"/>
+    <text x="80" y="305">token 4:  k₄ , v₄</text>
+    <text x="190" y="332" text-anchor="middle" fill="#b91c1c">⋯ 每来一个就多一行 ⋯</text>
+  </g>
+  <text x="190" y="366" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">账本越来越厚 → O(N)</text>
+  <text x="190" y="386" text-anchor="middle" font-size="12" fill="#6b7280">查账要翻遍所有行</text>
+
+  <!-- right: linear = balance -->
+  <rect x="380" y="162" width="300" height="238" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="530" y="188" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">Linear = 只记一个余额 S</text>
+
+  <rect x="470" y="206" width="120" height="90" rx="8" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="530" y="245" text-anchor="middle" font-size="26" font-weight="700" fill="#15803d">S</text>
+  <text x="530" y="272" text-anchor="middle" font-size="12" fill="#6b7280">D × D 矩阵</text>
+  <text x="530" y="288" text-anchor="middle" font-size="12" fill="#6b7280">大小永远不变</text>
+
+  <g font-size="12" fill="#15803d">
+    <text x="530" y="322" text-anchor="middle">每来一个 token：</text>
+    <text x="530" y="342" text-anchor="middle" font-size="13" font-weight="700">S += kᵢ · vᵢᵀ（就地累加）</text>
+  </g>
+  <text x="530" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">账本永远一页 → O(1)</text>
+  <text x="530" y="386" text-anchor="middle" font-size="12" fill="#6b7280">读出：o = qₜ · S，一步搞定</text>
+
+  <text x="360" y="424" text-anchor="middle" font-size="12" fill="#ea580c">代价：余额丢了明细 → 所有 token 挤在一个 S 里互相干扰（下一节 DeltaNet 来救）</text>
+</svg>
